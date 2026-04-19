@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaveesh Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f8f8f8;
+    color:#111;
+}
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+}
+
+header{
+    position:sticky;
+    top:0;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #ddd;
+    z-index:100;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:900;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#111;
+    font-weight:500;
+}
+
+section{
+    padding:90px 0;
+    border-top:1px solid #e2e2e2;
+}
+
+.hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.tag{
+    letter-spacing:4px;
+    font-size:13px;
+    color:#777;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:900;
+    line-height:1;
+}
+
+.hero p{
+    margin:25px 0;
+    color:#555;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.points li{
+    margin-bottom:10px;
+    list-style:none;
+}
+
+.btns{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    padding:14px 28px;
+    border-radius:14px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.dark{
+    background:#111;
+    color:white;
+}
+
+.light{
+    background:white;
+    border:1px solid #ddd;
+}
+
+.hero-img{
+    position:relative;
+    height:520px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    perspective:1400px;
+    transform-style:preserve-3d;
+}
+
+.hero-img::before{
+    content:'';
+    position:absolute;
+    inset:24px;
+    border-radius:36px;
+    background:rgba(255,255,255,0.95);
+    box-shadow:0 40px 90px rgba(17,17,17,0.09);
+    transform:translateZ(-20px) rotate(-4deg);
+    z-index:1;
+}
+
+.hero-img::after{
+    content:'';
+    position:absolute;
+    right:-40px;
+    top:18%;
+    width:220px;
+    height:220px;
+    background:radial-gradient(circle, rgba(111,116,255,0.28) 0%, transparent 58%);
+    filter:blur(24px);
+    z-index:0;
+}
+
+.hero-img img{
+    width:90%;
+    height:auto;
+    max-height:100%;
+    object-fit:cover;
+    border-radius:36px;
+    position:relative;
+    z-index:2;
+    box-shadow:0 48px 100px rgba(17,17,17,0.2);
+    transform:translate3d(0, -8px, 40px) rotate(-1.5deg);
+}
+
+.hero-img .depth-overlay{
+    content:'';
+    position:absolute;
+    bottom:10px;
+    left:40px;
+    width:70%;
+    height:40px;
+    background:rgba(17,17,17,0.07);
+    border-radius:50%;
+    filter:blur(12px);
+    z-index:0;
+}
+
+h2{
+    font-size:52px;
+    font-weight:900;
+    margin-bottom:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:28px;
+    overflow:hidden;
+    padding:25px;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:18px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#666;
+    line-height:1.6;
+}
+
+.stats .card h3{
+    font-size:55px;
+    font-weight:900;
+}
+
+blockquote{
+    font-size:64px;
+    font-weight:900;
+    line-height:1.15;
+    max-width:1100px;
+}
+
+form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:40px;
+}
+
+input,textarea{
+    padding:18px;
+    border-radius:18px;
+    border:1px solid #ddd;
+    font-size:16px;
+}
+
+textarea{
+    grid-column:span 2;
+    height:180px;
+}
+
+.project-card{
+    cursor:pointer;
+}
+
+.project-card:hover,
+.project-card:focus-visible{
+    box-shadow:0 18px 35px rgba(17,17,17,0.12);
+    transform:translateY(-2px);
+    transition:all 0.25s ease;
+}
+
+.project-detail-box img{
+    margin-top:18px;
+    max-height:320px;
+}
+
+.project-detail-box p{
+    margin-top:16px;
+    color:#555;
+}
+
+.project-detail-box a{
+    color:#111;
+    text-decoration:none;
+    font-weight:700;
+}
+
+#project-details{
+    padding-top:40px;
+}
+
+footer{
+    padding:30px;
+    text-align:center;
+    color:#666;
+    border-top:1px solid #ddd;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+.hero{
+    grid-template-columns:1fr;
+}
+
+.hero h1{
+    font-size:52px;
+}
+
+blockquote{
+    font-size:38px;
+}
+
+nav ul{
+    display:none;
+}
+
+form{
+    grid-template-columns:1fr;
+}
+
+textarea{
+    grid-column:span 1;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">KSP</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<div class="container">
+
+<section class="hero" id="home">
+
+<div>
+<div class="tag">Creative Digital Media Specialist</div>
+
+<h1>Hello! I'm Kaveesh</h1>
+
+<p>
+Helping brands, creators, and businesses grow through creative media,
+content strategy, and smart digital solutions.
+</p>
+
+<ul class="points">
+<li>✔ Premium video editing</li>
+<li>✔ Poster / banner / social media design</li>
+<li>✔ Instagram management</li>
+<li>✔ Website & technical project support</li>
+<li>✔ Fast delivery with quality output</li>
+</ul>
+
+<div class="btns">
+<a class="btn dark" href="#contact">Let's Talk</a>
+<a class="btn light" href="https://drive.google.com/file/d/1ZUJbBj-tqubQw5pCALw8YfZsLde_guGx/view?usp=sharing" target="_blank" rel="noreferrer">Download CV</a>
+</div>
+</div>
+
+<div class="hero-img">
+<img src="https://i.postimg.cc/YqJSCdML/20250814-143946.jpg">
+</div>
+
+</section>
+
+<section id="about">
+<h2>About</h2>
+<p style="font-size:20px; color:#555; max-width:900px;">
+I help businesses, creators, and personal brands build a strong digital presence through professional visuals, engaging content, and technical solutions.
+</p>
+</section>
+
+<section id="services">
+<h2>Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Video Editing</h3>
+<p>Reels, promos, ads, cinematic edits</p>
+</div>
+
+<div class="card">
+<h3>Graphic Design</h3>
+<p>Posters, thumbnails, banners, branding kits</p>
+</div>
+
+<div class="card">
+<h3>Social Media Management</h3>
+<p>Instagram growth, content planning, posting</p>
+</div>
+
+<div class="card">
+<h3>Technical Projects</h3>
+<p>Portfolio websites, AI tools, automation</p>
+</div>
+
+<div class="card">
+<h3>Branding Support</h3>
+<p>Identity visuals for startups & businesses</p>
+</div>
+
+</div>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+
+<div class="grid">
+<div class="card"><h3>Freelance Digital Media Specialist</h3><p>2024 - Present</p></div>
+<div class="card"><h3>Creative Designer for Brands</h3><p>2023 - Present</p></div>
+<div class="card"><h3>Tech Project Developer</h3><p>2024 - Present</p></div>
+</div>
+
+</section>
+
+<section id="portfolio">
+<h2>Portfolio</h2>
+
+<div class="grid">
+
+<a class="card project-card" href="https://drive.google.com/drive/folders/1YXX8DmDBynogiReJdGxyK-xazkMZBCtl?usp=sharing" target="_blank" rel="noreferrer">
+<img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d">
+<h3>Video Editing</h3>
+<p style="color:#777; font-size:14px; margin-top:8px;">Click here to view the project</p>
+</a>
+
+<a class="card project-card" href="https://drive.google.com/drive/folders/1PgrDB_Okzzbp_0dSKgUXbtWKB25Uy-mP?usp=sharing" target="_blank" rel="noreferrer">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3">
+<h3>Posters for Businesses</h3>
+<p style="color:#777; font-size:14px; margin-top:8px;">Click here to view the project</p>
+</a>
+
+<div class="card project-card">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<h3>Tech Projects</h3>
+<div style="margin-top:16px; color:#555; line-height:1.7; font-size:15px;">
+<ol style="padding-left:20px; margin:0;">
+<li><strong>Intelligent Pesticide Sprinkling System</strong> – Smart India Hackathon Project<br>
+Developed an autonomous rover with team members. Programmed using Raspberry Pi, integrated sensors and hardware modules. Designed to ensure intelligent, automated pesticide sprinkling for precision farming.</li>
+<li><strong>Deepfake Detection AI</strong><br>
+AI model capable of detecting manipulated media, presented at Phoenix 25 Symposium.</li>
+<li><strong>Property Document Fraud Detection Website</strong><br>
+AI-integrated system focusing on document verification, a backend-frontend pipeline, and fraud prevention.</li>
+<li><strong>Food Waste Management Project</strong><br>
+Smart monitoring and redirection solution to minimize food wastage.</li>
+<li><strong>ThinkBot – Smart Learning Assistant</strong><br>
+AI bot offering personalized quizzes for school students. Presented at Fluxera Sustainathon.</li>
+<li><strong>Intellicover AI gig worker’s insurance platform</strong> – Guidewire DEVTrails 45-day Hackathon<br>
+Created an AI-powered insurance platform for gig workers for the DevTrails hackathon.</li>
+</ol>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+<div class="grid">
+
+<div class="card">
+<h3>50+</h3>
+<p>Projects Completed</p>
+</div>
+
+<div class="card">
+<h3>25+</h3>
+<p>Happy Clients</p>
+</div>
+
+<div class="card">
+<h3>100%</h3>
+<p>Creative Focus</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<blockquote>
+“Kaveesh delivered quality work quickly and understood exactly what our brand needed.”
+</blockquote>
+</section>
+
+<section id="contact">
+
+<h2>Say Hi and tell me about your idea</h2>
+
+<form id="contactForm">
+<input id="contactName" name="name" type="text" placeholder="Name" required>
+<input id="contactEmail" name="email" type="email" placeholder="Email" required>
+<input id="contactBusiness" name="business" type="text" placeholder="Business Name" required>
+<input id="contactProject" name="project" type="text" placeholder="Project Type" required>
+<textarea id="contactMessage" name="message" placeholder="Message" required></textarea>
+<div class="btns">
+<button class="btn dark" type="submit">Send Inquiry</button>
+</div>
+</form>
+
+</section>
+
+</div>
+
+<footer>
+Kaveesh Suvan Pandiyan © 2026
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const business = document.getElementById('contactBusiness').value.trim();
+    const project = document.getElementById('contactProject').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+
+    if (!name || !email || !business || !project || !message) {
+        alert('Please fill in all fields before sending your inquiry.');
+        return;
+    }
+
+    const subject = encodeURIComponent('New project inquiry from ' + name);
+    const body = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Business Name: ' + business + '\n' +
+        'Project Type: ' + project + '\n\n' +
+        'Message: ' + message
+    );
+    const mailto = 'mailto:kaveeshsuva20@gmail.com?subject=' + subject + '&body=' + body;
+
+    window.location.href = mailto;
+});
+</script>
+
+</body>
+</html>
